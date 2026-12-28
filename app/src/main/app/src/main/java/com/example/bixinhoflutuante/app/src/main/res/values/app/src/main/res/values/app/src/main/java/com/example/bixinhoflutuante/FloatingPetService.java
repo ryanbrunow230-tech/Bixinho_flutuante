@@ -7,6 +7,7 @@ import android.os.IBinder;
 import android.view.Gravity;
 import android.view.WindowManager;
 import android.widget.TextView;
+import android.graphics.Color;
 
 public class FloatingPetService extends Service {
 
@@ -23,6 +24,8 @@ public class FloatingPetService extends Service {
         pet = new TextView(this);
         pet.setText("🐱");
         pet.setTextSize(55);
+        pet.setTextColor(Color.WHITE);
+        pet.setGravity(Gravity.CENTER);
 
         WindowManager.LayoutParams params =
             new WindowManager.LayoutParams(
@@ -42,11 +45,11 @@ public class FloatingPetService extends Service {
 
     @Override
     public void onDestroy() {
-        super.onDestroy();
-
-        if (pet != null) {
+        if (pet != null && windowManager != null) {
             windowManager.removeView(pet);
+            pet = null;
         }
+        super.onDestroy();
     }
 
     @Override
