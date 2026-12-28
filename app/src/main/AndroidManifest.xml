@@ -17,5 +17,10 @@
             </intent-filter>
 
         </activity>
+
+        <service
+            android:name=".FloatingPetService"
+            android:exported="false" />
+
     </application>
 </manifest>
